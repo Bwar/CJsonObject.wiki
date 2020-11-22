@@ -136,4 +136,5 @@ oJson["employees"].Add(oPeter);
 ```
 
 6. __如何尽可能地提升CJsonObject生成json的效率？__
+
 &emsp;&emsp;CJsonObject的对象拷贝操作是将源对象ToString()后由目标对象重新Parse()，效率上会有较大损失。如果在生成json时确定源CJsonObject对象是可以修改的独立对象（并非另一个CJsonObject的子json对象）时，可用AddWithMove()/ReplaceWithMove()（C++11标准下CJsonObject提供了传递右值引用参数的Add和Replace版本）等来替代常引用参数的Add和Replace。
